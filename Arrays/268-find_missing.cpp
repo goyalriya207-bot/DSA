@@ -18,6 +18,20 @@ public:
        return -1;*/
 
        //USING CONSTANT SPACE 
+        //using sum approach concept;
+
+       int n=nums.size();
+
+       int sum=n*(n+1)/2;
+       int numsum=0;
+
+       for(int i=0;i<n;i++){
+        numsum+=nums[i];
+       }
+
+       int dig=sum-numsum;
+
+       return dig;
        
     }
 };
