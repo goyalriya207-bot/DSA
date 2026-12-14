@@ -9,7 +9,7 @@ vector<int> dijkstras(int v,vector<vector<int>> adj[], int s){
     pq.push({0,s});
 
     while(!pq.empty()){
-        int dis=pq.top().first;
+        int dist=pq.top().first;
         int node=pq.top().second;
         pq.pop();
 
@@ -17,9 +17,9 @@ vector<int> dijkstras(int v,vector<vector<int>> adj[], int s){
             int edgeweight=it[1];
             int adjnode=it[0];
 
-               if(dis+edgeweight < dist[adjnode]){
-                  dis[adjnode]=dis+edgeweight;
-                  pq.push({dis[adjnode],adjnode});
+               if(dist+edgeweight < dis[adjnode]){
+                  dis[adjnode]=dist+edgeweight;
+                  pq.push({dist[adjnode],adjnode});
                }
         }
     }
