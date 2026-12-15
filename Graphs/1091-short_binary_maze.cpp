@@ -1,7 +1,7 @@
 class Solution {
 public:
     int shortestPathBinaryMatrix(vector<vector<int>>& grid) {
-
+          // brute force approach 
        /* int n = grid.size();
 
         if(grid[0][0] == 1 || grid[n-1][n-1] == 1)
@@ -82,6 +82,56 @@ public:
 
         return dis[n-1][n-1] + 1;*/
 
-        // brute force approach 
+        
+
+          //using queue and 2d array for distance
+        
+        int n = grid.size();
+
+        if(grid[0][0] == 1 || grid[n-1][n-1] == 1)
+            return -1;
+
+        if(n == 1)
+            return 1;
+
+        queue<pair<int,pair<int,int>>>q;
+        vector<vector<int>> dis(n,vector<int>(n,1e9));
+
+       
+
+        dis[0][0]=0;
+        q.push({0,{0,0}});
+
+        int dr[]={-1,0,1,0,-1,-1,1,1};
+        int dc[]={0,-1,0,1,-1,1,-1,1};
+
+
+        while(!q.empty()){
+             auto it=q.front();
+             q.pop();
+             int dist=it.first;
+             int r=it.second.first;
+             int c=it.second.second;
+
+             for(int i=0;i<8;i++){
+                int nr=r+dr[i];
+                int nc=c+dc[i];
+
+                if(nr>=0 && nr<n && nc>=0 && nc< n && grid[nr][nc]==0 && 1+ dist < 
+                  dis[nr][nc]){
+                       
+                       dis[nr][nc]=1+dist;
+
+                       if(nr==n-1 && nc==n-1){
+                         return dis[nr][nc]+1;
+                       }
+                       q.push({dis[nr][nc],{nr,nc}});
+                }
+             }
+
+
+        }
+
+        return -1;
     }
 };
